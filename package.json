@@ -20,7 +20,11 @@
     "test:security:prod": "node tests/security/anon-probe.mjs prod",
     "test:unit": "tsx --test tests/unit/*.test.ts",
     "test:messages": "node tests/e2e/messages.spec.mjs",
-    "test:layout": "node tests/e2e/layout.spec.mjs"
+    "test:layout": "node tests/e2e/layout.spec.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.3",
@@ -41,6 +45,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.15",
+    "@opennextjs/cloudflare": "^1.20.19",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -50,7 +55,8 @@
     "playwright": "^1.65.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.170.0"
   },
   "engines": {
     "node": "24.x"

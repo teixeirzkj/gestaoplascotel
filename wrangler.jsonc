@@ -1,0 +1,22 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "gestaoplascotel",
+	"account_id": "e42470d7bddc280efe351e7375c45eca",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-11-25",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference service binding (OpenNext), o nome precisa ser igual ao do Worker
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "gestaoplascotel"
+		}
+	],
+	"observability": { "enabled": true }
+	// Sem R2 (app 100% dinâmico, sem ISR; R2 não está habilitado na conta) e sem IMAGES (não usa next/image).
+	// Sem "vars": variáveis são secrets.
+}

@@ -49,3 +49,8 @@ supabase/.branches
 
 # e2e
 /test-results
+
+# cloudflare
+.open-next
+.wrangler
+.dev.vars*
